@@ -1,0 +1,25 @@
+model Product {
+  id       Int      @id @default(autoincrement())
+  name     String
+  price    Float
+  category String?
+  imageUrl String?
+  inStock  Boolean  @default(true)
+  variants Variant[]
+}
+
+model Variant {
+  id        Int      @id @default(autoincrement())
+  name      String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  productId Int
+}
+
+datasource db {
+  provider = "sqlite" // or "postgresql" if using Postgres
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
